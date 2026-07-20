@@ -11,7 +11,7 @@ export class HomePagePOM {
     readonly wishListLink: Locator;
     readonly shoppingCartLink: Locator;
     readonly checkoutLink: Locator;
-    readonly cartBtn: Locator;
+    readonly miniCartBtn: Locator;
 
     // Locators
     constructor(private page: Page) {
@@ -25,17 +25,17 @@ export class HomePagePOM {
         this.wishListLink = page.locator(`//a[@id = 'wishlist-total']`);
         this.shoppingCartLink = page.getByRole('link', { name: 'Shopping Cart' });
         this.checkoutLink = page.getByRole('link', { name: 'Checkout' });
-        this.cartBtn = page.locator(`//div[@id = 'cart']/button`);
+        this.miniCartBtn = page.locator(`//div[@id = 'cart']/button`);
     }
 
     // Dynamic Locators
     readonly currencyOption = (currency: string) => this.page.locator(`//button[contains(text(), '${currency}')]`);
+    readonly addToCartBtn = (product: string) => this.page.locator(`//a[contains(text(), '${product}')]/ancestor::div[@class = 'caption']/following-sibling::div//button[contains(@onclick, 'cart.add')]`);
 
     // Action Methods
-    async searchProduct(product: string) {
-        await this.searchInput.fill(product);
-        await this.searchBtn.click();
-    }
+    enterProductIntoSearchbar = (product: string) => this.searchInput.fill(product);
+
+    clickOnSearchProductBtn = () => this.searchBtn.click();
 
     async selectCurrency(currency: string) {
         await this.currencyDropdown.click();
@@ -54,5 +54,9 @@ export class HomePagePOM {
 
     getCurrencyLogo = () => this.currencyLogo.textContent();
 
+    clickOnMiniCartBtn = () => this.miniCartBtn.click();
+
     clickOnShoppingCartLink = () => this.shoppingCartLink.click();
+
+    clickOnAddToCartBtn = (product: string) => this.addToCartBtn(product).click();
 }
