@@ -8,5 +8,4 @@ export class RegisterPagePOM {
     }
 
     // Action Method
-    checkRegisterTitle = () => this.registerAccountTitle;
 }

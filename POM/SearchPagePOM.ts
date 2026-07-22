@@ -13,9 +13,4 @@ export class SearchPagePOM {
     }
 
     // Action Methods
-    getSearchTitle = () => this.searchTitle;
-
-    getNoProductFoundMessage = () => this.noProductFoundMessage;
-
-    getListOfSearchProducts = () => this.listOfSearchProducts;
 }

@@ -1,4 +1,5 @@
 import { defineConfig } from '@playwright/test';
+import { BASE_URL } from './config/envConfig';
 
 export default defineConfig({
   testDir: './tests',
@@ -14,7 +15,12 @@ export default defineConfig({
 
   reporter: 'html',
 
+  globalTeardown: require.resolve('./setUpHelper/globalSetup/globalTeardown.ts'),
+
   use: {
+    /* Base URL to use in actions like `await page.goto('/')`. */
+    baseURL: BASE_URL,
+
     browserName: 'chromium',
     headless: true,
     trace: 'on-first-retry',

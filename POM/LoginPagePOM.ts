@@ -9,5 +9,4 @@ export class LoginPagePOM {
     }
 
     // Actions
-    getReturningCustomerTitle = () => this.returningCustomerTitle;
 }

@@ -12,7 +12,7 @@ export const addOneProduct = (): ProductDetails => ({
     searchProduct: "",
     addToCartProduct: ["MacBook"],
     price: "602.00",
-    quantity: 1,
+    quantity: 0,
     withoutTax: "500.00"
 })
 

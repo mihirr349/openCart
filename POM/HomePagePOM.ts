@@ -39,7 +39,7 @@ export class HomePagePOM {
         this.subTotalPrice = page.locator(`//strong[text() = 'Sub-Total']/parent::td/following-sibling::td`);
         this.ecoTaxPrice = page.locator(`//strong[text() = 'Eco Tax (-2.00)']/parent::td/following-sibling::td`);
         this.vatPrice = page.locator(`//strong[text() = 'VAT (20%)']/parent::td/following-sibling::td`);
-        this.totalPrice = page.locator(`//strong[text() = 'Total']/parent::td/following-sibling::td`);
+        this.totalPrice = page.locator(`//strong[text() = 'VAT (20%)']/parent::td/following-sibling::td`);
         this.viewCartBtn = page.locator(`//i[contains(@class, 'fa-shopping-cart')]/parent::strong`);
         this.checkoutBtn = page.locator(`//i[contains(@class, 'fa-share')]/parent::strong`);
     }
@@ -54,17 +54,17 @@ export class HomePagePOM {
 
     clickOnSearchProductBtn = () => this.searchBtn.click();
 
-    async selectCurrency(currency: string) {
+    selectCurrency = async (currency: string) => {
         await this.currencyDropdown.click();
         await this.currencyOption(currency).click();
     }
 
-    async clickOnRegisterLink() {
+    clickOnRegisterLink = async () => {
         await this.myAccountDropdown.click();
         await this.registerLink.click();
     }
 
-    async clickOnLoginLink() {
+    clickOnLoginLink = async () => {
         await this.myAccountDropdown.click();
         await this.loginLink.click();
     }

@@ -56,7 +56,7 @@ test('Verify to click on Register link', async ({ page }) => {
 
     await homePage.clickOnRegisterLink();
 
-    await expect(registerPage.checkRegisterTitle()).toBeVisible();
+    await expect(registerPage.registerAccountTitle).toBeVisible();
 })
 
 test(`Verify to click on Login link`, async ({ page }) => {
@@ -70,7 +70,7 @@ test(`Verify to click on Login link`, async ({ page }) => {
 
     await homePage.clickOnLoginLink();
 
-    await expect(loginPage.getReturningCustomerTitle()).toBeVisible();
+    await expect(loginPage.returningCustomerTitle).toBeVisible();
 })
 
 test(`Verify to search product with bank value`, async ({ page }) => {
@@ -84,8 +84,8 @@ test(`Verify to search product with bank value`, async ({ page }) => {
 
     await homePage.clickOnSearchProductBtn();
 
-    await expect(searchPage.getSearchTitle()).toHaveText('Search');
-    await expect(searchPage.getNoProductFoundMessage()).toHaveText('There is no product that matches the search criteria.');
+    await expect(searchPage.searchTitle).toHaveText('Search');
+    await expect(searchPage.noProductFoundMessage).toHaveText('There is no product that matches the search criteria.');
 })
 
 test(`Verify To Search Product`, async ({ page }) => {
@@ -104,9 +104,9 @@ test(`Verify To Search Product`, async ({ page }) => {
     await homePage.enterProductIntoSearchbar(productName);
     await homePage.clickOnSearchProductBtn();
 
-    await expect(searchPage.getSearchTitle()).toHaveText(`Search - ${productName}`);
+    await expect(searchPage.searchTitle).toHaveText(`Search - ${productName}`);
 
-    const searchResults = await searchPage.getListOfSearchProducts().all();
+    const searchResults = await searchPage.listOfSearchProducts.all();
     console.log(`Number of products found : ${searchResults.length}`);
 
     for (const product of searchResults) {
@@ -166,7 +166,7 @@ test(`Verify that user is able to add multiple products to cart`, async ({ page 
 test.only(`Verify Add to Cart based on product quantity`, async ({ page }) => {
 
     // Navigate to URL
-    await page.goto('https://naveenautomationlabs.com/opencart/');
+    await page.goto('');
 
     // Initiate POM
     const homePage = new HomePagePOM(page);
