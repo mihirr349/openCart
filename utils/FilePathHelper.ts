@@ -23,3 +23,11 @@ export function getAuthFilePath(fileName: string): string {
 export function getAuthSetupFilePath(): string {
     return path.join(PROJECT_ROOT, "Auth", `auth.setup.ts`);
 }
+
+export function getEnvFilePath(envFileName: string): string {
+    const filePath = path.join(PROJECT_ROOT, ".envConfig", `${envFileName}.env`);
+    if (!fs.existsSync(filePath)) {
+        throw new Error(`Env file not found: ${filePath}`);
+    }
+    return filePath;
+}
