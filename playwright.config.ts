@@ -1,5 +1,6 @@
 import { defineConfig } from '@playwright/test';
 import { BASE_URL } from './config/envConfig';
+import { getAuthFilePath, getAuthSetupFilePath } from './utils/FilePathHelper';
 
 export default defineConfig({
   testDir: './tests',
@@ -25,4 +26,26 @@ export default defineConfig({
     headless: true,
     trace: 'on-first-retry',
   },
+
+  projects: [
+    {
+      name: 'registerSetup',
+      testDir: './',
+      testMatch: getAuthSetupFilePath('register'),
+    },
+    {
+      name: 'loginSetup',
+      testDir: './',
+      testMatch: getAuthSetupFilePath('login'),
+      dependencies: ['registerSetup'],
+    },
+    {
+      name: 'chromium',
+      use: {
+        browserName: 'chromium',
+        storageState: getAuthFilePath('user'),
+      },
+      dependencies: ['loginSetup'],
+    },
+  ]
 });

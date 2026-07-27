@@ -11,6 +11,16 @@ export class RegisterPagePOM {
     readonly privacyPolicyCheckbox: Locator;
     readonly privacyPolictLink: Locator;
     readonly continueBtn: Locator;
+    readonly accountCreated: Locator;
+
+    // Errors
+    readonly errorMsg: Locator;
+    readonly firstNameError: Locator;
+    readonly lastNameError: Locator;
+    readonly emailError: Locator;
+    readonly telephoneError: Locator;
+    readonly passwordError: Locator;
+    readonly confirmPasswordError: Locator;
 
     // Locators
     constructor(private page: Page) {
@@ -19,11 +29,21 @@ export class RegisterPagePOM {
         this.lastNameInput = page.getByRole('textbox', { name: 'Last Name' });
         this.emailInput = page.getByRole('textbox', { name: 'E-Mail' });
         this.telephoneInput = page.getByRole('textbox', { name: 'Telephone' });
-        this.passwordInput = page.getByRole('textbox', { name: 'Password' });
+        this.passwordInput = page.locator(`//input[@name = 'password']`);
         this.confirmPasswordInput = page.getByRole('textbox', { name: 'Password Confirm' });
         this.privacyPolicyCheckbox = page.locator(`//input[@name = 'agree']`);
         this.privacyPolictLink = page.getByText('Privacy Policy');
         this.continueBtn = page.getByRole('button', { name: 'Continue' });
+        this.accountCreated = page.getByText('Your Account Has Been Created!');
+
+        // Errors
+        this.errorMsg = page.locator(`//ul[@class = 'breadcrumb']/following-sibling::div[contains(@class, 'alert')]`);
+        this.firstNameError = page.locator(`//input[@name = 'firstname']/following-sibling::div`);
+        this.lastNameError = page.locator(`//input[@name = 'lastname']/following-sibling::div`);
+        this.emailError = page.locator(`//input[@name = 'email']/following-sibling::div`);
+        this.telephoneError = page.locator(`//input[@name = 'telephone']/following-sibling::div`);
+        this.passwordError = page.locator(`//input[@name = 'password']/following-sibling::div`);
+        this.confirmPasswordError = page.locator(`//input[@name = 'confirm']/following-sibling::div`);
     }
 
     // Dynamic Locators
@@ -37,7 +57,7 @@ export class RegisterPagePOM {
     enterPassword = (password: string) => this.passwordInput.fill(password);
     enterConfirmPassword = (confirmPassword: string) => this.confirmPasswordInput.fill(confirmPassword);
     selectSubscribeOption = (option: string) => this.subscribeBtn(option).click();
-    checkPrivacyPolicy = () => this.privacyPolicyCheckbox.check();
+    checkPrivacyPolicy = () => this.privacyPolicyCheckbox.click();
     clickOnPrivacyPolicyLink = () => this.privacyPolictLink.click();
     clickContinueBtn = () => this.continueBtn.click();
 }

@@ -1,7 +1,7 @@
 export interface ProductDetails {
-    readonly searchProduct: string;
-    readonly addToCartProduct: string[];
-    readonly price: string;
-    readonly quantity: number;
-    readonly withoutTax: string;
+    searchProduct: string;
+    addToCartProduct: string[];
+    price: string;
+    quantity: number;
+    withoutTax: string;
 }
