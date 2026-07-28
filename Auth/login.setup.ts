@@ -1,33 +1,39 @@
 import { test as setup, expect } from '@playwright/test';
 import { LOGIN_URL } from '../config/envConfig';
 import { LoginPagePOM } from '../POM/LoginPagePOM';
-import { getAuthFilePath, getTestDataFilePath } from '../utils/FilePathHelper';
 import fs from 'fs';
+import { adminUserSession, registeredUserData } from "../config/config";
 
-setup('authenticate', async ({ page }) => {
-    // Read user credentials from JSON file
-    const testDataFile = getTestDataFilePath('registerUser');
-    if (!fs.existsSync(testDataFile)) {
-        throw new Error(`Registration data file not found at ${testDataFile}. Please run register setup first.`);
-    }
-    const user = JSON.parse(fs.readFileSync(testDataFile, 'utf-8'));
+setup.describe('authenticate', () => {
 
-    // Redirect to Login Page URL
-    await page.goto(LOGIN_URL);
+    setup('Verify that user is able to login to the application', { tag: '@setup' }, async ({ page }) => {
 
-    // Initialize POM
-    const loginPage = new LoginPagePOM(page);
+        // Read user credentials from JSON file
+        const testDataFile = registeredUserData;
 
-    // Actions
-    await loginPage.enterEmail(user.email);
-    await loginPage.enterPassword(user.password);
-    await loginPage.clickLoginBtn();
+        if (!fs.existsSync(testDataFile)) {
+            throw new Error(`Registration data file not found at ${testDataFile}. Please run register setup first.`);
+        }
 
-    // Verify user is redirected to Account page
-    await expect(page).toHaveURL(/.*route=account\/account/);
+        const user = JSON.parse(fs.readFileSync(testDataFile, 'utf-8'));
 
-    // Save state
-    await page.context().storageState({
-        path: getAuthFilePath('user')
-    });
+        // Redirect to Login Page URL
+        await page.goto(LOGIN_URL);
+
+        // Initialize POM
+        const loginPage = new LoginPagePOM(page);
+
+        // Actions
+        await loginPage.enterEmail(user.email);
+        await loginPage.enterPassword(user.password);
+        await loginPage.clickLoginBtn();
+
+        // Verify user is redirected to Account page
+        await expect(page).toHaveURL(/.*route=account\/account/);
+
+        // Save state
+        await page.context().storageState({
+            path: adminUserSession
+        });
+    })
 });

@@ -1,10 +1,9 @@
-
 import { expect, test as setup } from '@playwright/test';
 import { REGISTER_URL } from '../config/envConfig';
 import { RegisterPagePOM } from '../POM/RegisterPagePOM';
 import { ValidRegisterData } from '../Data Factory/RegisterData.factory';
-import { getAuthFilePath, getTestDataFilePath } from '../utils/FilePathHelper';
 import fs from 'fs';
+import { registeredUserData } from "../config/config";
 
 setup('register', async ({ page }) => {
 
@@ -32,10 +31,5 @@ setup('register', async ({ page }) => {
     await expect(registerPage.accountCreated).toBeVisible();
 
     // Save register data to JSON file
-    fs.writeFileSync(getTestDataFilePath('registerUser'), JSON.stringify(user, null, 2));
-
-    // Save state
-    await page.context().storageState({
-        path: getAuthFilePath('registerUser')
-    });
+    fs.writeFileSync(registeredUserData, JSON.stringify(user, null, 2));
 });

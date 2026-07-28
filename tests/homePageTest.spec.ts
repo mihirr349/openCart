@@ -1,12 +1,12 @@
-import test, {expect, Page} from "@playwright/test";
-import {HomePagePOM} from "../POM/HomePagePOM";
-import {RegisterPagePOM} from "../POM/RegisterPagePOM";
-import {LoginPagePOM} from "../POM/LoginPagePOM";
-import {SearchPagePOM} from "../POM/SearchPagePOM";
-import {addMultipleProducts, addOneProduct, searchProducts} from "../Data Factory/ProductData.factory";
-import {ProductDetails} from "../Data Object/ProductDetails.type";
+import test, { expect, Page } from "@playwright/test";
+import { HomePagePOM } from "../POM/HomePagePOM";
+import { RegisterPagePOM } from "../POM/RegisterPagePOM";
+import { LoginPagePOM } from "../POM/LoginPagePOM";
+import { SearchPagePOM } from "../POM/SearchPagePOM";
+import { addMultipleProducts, addOneProduct, searchProducts } from "../Data Factory/ProductData.factory";
+import { ProductDetails } from "../Data Object/ProductDetails.type";
 
-test('Verify to select Euro currency', async ({page}) => {
+test('Verify to select Euro currency', async ({ page }) => {
 
     // Navigate to URL
     await page.goto('https://naveenautomationlabs.com/opencart/');
@@ -19,7 +19,7 @@ test('Verify to select Euro currency', async ({page}) => {
     expect(await homePage.getCurrencyLogo()).toEqual('€');
 })
 
-test('Verify to select Pound currency', async ({page}) => {
+test('Verify to select Pound currency', async ({ page }) => {
 
     // Navigate to URL
     await page.goto('https://naveenautomationlabs.com/opencart/');
@@ -32,7 +32,7 @@ test('Verify to select Pound currency', async ({page}) => {
     expect(await homePage.getCurrencyLogo()).toEqual('£');
 })
 
-test('Verify to select USD currency', async ({page}) => {
+test('Verify to select USD currency', async ({ page }) => {
 
     // Navigate to URL
     await page.goto('https://naveenautomationlabs.com/opencart/');
@@ -45,7 +45,7 @@ test('Verify to select USD currency', async ({page}) => {
     expect(await homePage.getCurrencyLogo()).toEqual('$');
 })
 
-test('Verify to click on Register link', async ({page}) => {
+test('Verify to click on Register link', async ({ page }) => {
 
     // Navigate to URL
     await page.goto('https://naveenautomationlabs.com/opencart/');
@@ -59,7 +59,7 @@ test('Verify to click on Register link', async ({page}) => {
     await expect(registerPage.registerAccountTitle).toBeVisible();
 })
 
-test(`Verify to click on Login link`, async ({page}) => {
+test(`Verify to click on Login link`, async ({ page }) => {
 
     // Navigate to URL
     await page.goto('https://naveenautomationlabs.com/opencart/');
@@ -73,7 +73,7 @@ test(`Verify to click on Login link`, async ({page}) => {
     await expect(loginPage.returningCustomerTitle).toBeVisible();
 })
 
-test(`Verify to search product with bank value`, async ({page}) => {
+test(`Verify to search product with bank value`, async ({ page }) => {
 
     // Navigate to URL
     await page.goto('https://naveenautomationlabs.com/opencart/');
@@ -88,7 +88,7 @@ test(`Verify to search product with bank value`, async ({page}) => {
     await expect(searchPage.noProductFoundMessage).toHaveText('There is no product that matches the search criteria.');
 })
 
-test(`Verify To Search Product`, async ({page}) => {
+test(`Verify To Search Product`, async ({ page }) => {
 
     // Navigate to URL
     await page.goto('https://naveenautomationlabs.com/opencart/');
@@ -115,7 +115,7 @@ test(`Verify To Search Product`, async ({page}) => {
     }
 })
 
-test(`Verify that user is able to add to cart product`, async ({page}) => {
+test(`Verify that user is able to add to cart product`, async ({ page }) => {
 
     // Navigate to URL
     await page.goto('https://naveenautomationlabs.com/opencart/');
@@ -138,7 +138,7 @@ test(`Verify that user is able to add to cart product`, async ({page}) => {
     }
 });
 
-test(`Verify that user is able to add multiple products to cart`, async ({page}) => {
+test(`Verify that user is able to add multiple products to cart`, async ({ page }) => {
 
     // Navigate to URL
     await page.goto('https://naveenautomationlabs.com/opencart/');
@@ -163,7 +163,7 @@ test(`Verify that user is able to add multiple products to cart`, async ({page})
     }
 });
 
-test.only(`Verify Add to Cart based on product quantity`, async ({page}) => {
+test(`Verify Add to Cart based on product quantity`, async ({ page }) => {
 
     // Navigate to URL
     await page.goto('');

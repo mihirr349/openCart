@@ -5,17 +5,23 @@ export class LoginPagePOM {
     readonly emailInput: Locator;
     readonly passwordInput: Locator;
     readonly loginButton: Locator;
+    readonly forgotPasswordLink: Locator;
+    readonly continueBtn: Locator;
 
     // Locators
     constructor(private page: Page) {
         this.returningCustomerTitle = page.getByRole(`heading`, { name: `Returning Customer`, level: 2 });
-        this.emailInput = page.locator('#input-email');
-        this.passwordInput = page.locator('#input-password');
-        this.loginButton = page.locator('input[type="submit"]');
+        this.emailInput = page.getByRole('textbox', { name: 'E-Mail Address' });
+        this.passwordInput = page.getByRole('textbox', { name: 'Password' });
+        this.loginButton = page.getByRole('button', { name: 'Login' });
+        this.forgotPasswordLink = page.getByRole('link', { name: 'Forgotten Password' });
+        this.continueBtn = page.getByRole('link', { name: 'Continue' });
     }
 
     // Actions
     enterEmail = (email: string) => this.emailInput.fill(email);
     enterPassword = (password: string) => this.passwordInput.fill(password);
     clickLoginBtn = () => this.loginButton.click();
+    clickOnForgotPasswordLink = () => this.forgotPasswordLink.click();
+    clickOnContinueBtn = () => this.continueBtn.click();
 }

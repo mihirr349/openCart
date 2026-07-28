@@ -29,6 +29,12 @@ export default defineConfig({
 
   projects: [
     {
+      name: 'noAuth',
+      use: {
+        browserName: 'chromium',
+      },
+    },
+    {
       name: 'registerSetup',
       testDir: './',
       testMatch: getAuthSetupFilePath('register'),
@@ -43,7 +49,7 @@ export default defineConfig({
       name: 'chromium',
       use: {
         browserName: 'chromium',
-        storageState: getAuthFilePath('user'),
+        storageState: getAuthFilePath('adminUserSession'),
       },
       dependencies: ['loginSetup'],
     },
