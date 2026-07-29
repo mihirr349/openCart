@@ -24,6 +24,10 @@ export function getAuthSetupFilePath(authFileName: string): string {
     return path.join(PROJECT_ROOT, "Auth", `${authFileName}.setup.ts`);
 }
 
+export function getTestFile(testFile: string): string {
+    return path.join(PROJECT_ROOT, "tests", `${testFile}.spec.ts`);
+}
+
 export function getEnvFilePath(envFileName: string): string {
     const filePath = path.join(PROJECT_ROOT, ".envConfig", `${envFileName}.env`);
     if (!fs.existsSync(filePath)) {

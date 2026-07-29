@@ -11,6 +11,7 @@ export class HomePagePOM {
     readonly wishListLink: Locator;
     readonly shoppingCartLink: Locator;
     readonly checkoutLink: Locator;
+    readonly logoutLink: Locator;
     readonly miniCartBtn: Locator;
 
     /* ===================== mini cart ===================== */
@@ -33,6 +34,7 @@ export class HomePagePOM {
         this.wishListLink = page.locator(`//a[@id = 'wishlist-total']`);
         this.shoppingCartLink = page.getByRole('link', { name: 'Shopping Cart' });
         this.checkoutLink = page.getByRole('link', { name: 'Checkout' });
+        this.logoutLink = page.locator('#top-links').getByRole('link', { name: 'Logout' });
         this.miniCartBtn = page.locator(`//div[@id = 'cart']/button`);
 
         /* ===================== mini cart Locators ===================== */
@@ -67,6 +69,11 @@ export class HomePagePOM {
     clickOnLoginLink = async () => {
         await this.myAccountDropdown.click();
         await this.loginLink.click();
+    }
+
+    clickOnLogoutLink = async () => {
+        await this.myAccountDropdown.click();
+        await this.logoutLink.click();
     }
 
     getCurrencyLogo = () => this.currencyLogo.textContent();

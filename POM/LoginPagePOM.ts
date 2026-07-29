@@ -7,6 +7,7 @@ export class LoginPagePOM {
     readonly loginButton: Locator;
     readonly forgotPasswordLink: Locator;
     readonly continueBtn: Locator;
+    readonly errorMsg: Locator;
 
     // Locators
     constructor(private page: Page) {
@@ -16,6 +17,7 @@ export class LoginPagePOM {
         this.loginButton = page.getByRole('button', { name: 'Login' });
         this.forgotPasswordLink = page.getByRole('link', { name: 'Forgotten Password' });
         this.continueBtn = page.getByRole('link', { name: 'Continue' });
+        this.errorMsg = page.locator(`//ul[@class = 'breadcrumb']/following-sibling::div[contains(@class, 'alert')]`);
     }
 
     // Actions

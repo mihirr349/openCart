@@ -5,31 +5,34 @@ import { ValidRegisterData } from '../Data Factory/RegisterData.factory';
 import fs from 'fs';
 import { registeredUserData } from "../config/config";
 
-setup('register', async ({ page }) => {
+setup.describe('Register Test', () => {
 
-    // Redirect to Register Page URL
-    await page.goto(REGISTER_URL);
+    setup('create a new user', async ({ page }) => {
 
-    // Initiate POM
-    const registerPage = new RegisterPagePOM(page);
+        // Redirect to Register Page URL
+        await page.goto(REGISTER_URL);
 
-    // get data from data factory
-    const user = ValidRegisterData();
+        // Initiate POM
+        const registerPage = new RegisterPagePOM(page);
 
-    // Actions
-    await registerPage.enterFirstName(user.firstName);
-    await registerPage.enterLastName(user.lastName);
-    await registerPage.enterEmail(user.email);
-    await registerPage.enterTelephone(user.telephone);
-    await registerPage.enterPassword(user.password);
-    await registerPage.enterConfirmPassword(user.confirmPassword);
-    await registerPage.selectSubscribeOption(user.subscribe);
-    await registerPage.checkPrivacyPolicy();
-    await registerPage.clickContinueBtn();
+        // get data from data factory
+        const user = ValidRegisterData();
 
-    // Verify Account Created
-    await expect(registerPage.accountCreated).toBeVisible();
+        // Actions
+        await registerPage.enterFirstName(user.firstName);
+        await registerPage.enterLastName(user.lastName);
+        await registerPage.enterEmail(user.email);
+        await registerPage.enterTelephone(user.telephone);
+        await registerPage.enterPassword(user.password);
+        await registerPage.enterConfirmPassword(user.confirmPassword);
+        await registerPage.selectSubscribeOption(user.subscribe);
+        await registerPage.checkPrivacyPolicy();
+        await registerPage.clickContinueBtn();
 
-    // Save register data to JSON file
-    fs.writeFileSync(registeredUserData, JSON.stringify(user, null, 2));
-});
+        // Verify Account Created
+        await expect(registerPage.accountCreated).toBeVisible();
+
+        // Save register data to JSON file
+        fs.writeFileSync(registeredUserData, JSON.stringify(user, null, 2));
+    });
+})

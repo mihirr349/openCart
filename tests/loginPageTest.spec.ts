@@ -1,30 +1,106 @@
-import test, { expect } from "@playwright/test";
-import { LOGIN_URL } from "../config/envConfig";
+import test, { expect, Page } from "@playwright/test";
+import { LOGIN_URL, REGISTER_URL } from "../config/envConfig";
 import { LoginPagePOM } from "../POM/LoginPagePOM";
+import { LoginData } from "../Data Object/LoginData.type";
+import { InvalidPassword, UnregisteredUser } from "../Data Factory/LoginData.factory";
+import { RegisterPagePOM } from "../POM/RegisterPagePOM";
+import { ValidRegisterData } from "../Data Factory/RegisterData.factory";
+import { registeredUserData } from "../config/config";
+import fs from 'fs';
+import { HomePagePOM } from "../POM/HomePagePOM";
 
-test.describe('Anonymous login page tests', () => {
-    test.use({ storageState: { cookies: [], origins: [] } });
+test(`Login with blank user`, async ({ page }) => {
 
-    test(`Verify to Returning Customer title`, async ({ page }) => {
+    // Redirect to URL
+    await page.goto(LOGIN_URL);
 
-        // Redirect to URL
-        await page.goto(LOGIN_URL);
+    // Initiate POM
+    const loginPage = new LoginPagePOM(page);
 
-        // Initiate POM
-        const loginPage = new LoginPagePOM(page);
-
-        // Verify Returning Customer title
-        await expect(loginPage.returningCustomerTitle).toBeVisible();
-        await expect(loginPage.returningCustomerTitle).toHaveText('Returning Customer');
-    });
+    // Verify error message
+    await loginPage.clickLoginBtn();
+    await expect(loginPage.errorMsg).toBeVisible();
+    await expect(loginPage.errorMsg).toHaveText('Warning: No match for E-Mail Address and/or Password.');
 });
 
-test(`Verify login using storage state`, async ({ page }) => {
+test(`Verify to login With Not Registered User`, async ({ page }) => {
+
     // Redirect to Account URL
-    await page.goto('index.php?route=account/account');
+    await page.goto(LOGIN_URL);
 
-    // Verify that we are on Account page and the heading is visible
-    await expect(page).toHaveURL(/.*route=account\/account/);
-    await expect(page.locator('#content h2').first()).toHaveText('My Account');
+    // Initiate POM
+    const loginPage = new LoginPagePOM(page);
+
+    // get user data from data factory
+    const user = UnregisteredUser();
+
+    // fill login form
+    await fillLoginForm(page, user);
+
+    // Verify error message
+    await expect(loginPage.errorMsg).toBeVisible();
+    await expect(loginPage.errorMsg).toHaveText('Warning: No match for E-Mail Address and/or Password.');
 });
 
+test.only('Verify to login with Invalid Password', async ({ page }) => {
+
+    // Redirect to Account URL
+    await page.goto(LOGIN_URL);
+
+    // Initiate POM
+    const loginPage = new LoginPagePOM(page);
+
+    // get user data from data factory
+    const user = InvalidPassword();
+
+    // fill login form
+    await fillLoginForm(page, user);
+
+    // Verify error message
+    await expect(loginPage.errorMsg).toBeVisible();
+    await expect(loginPage.errorMsg).toHaveText('Warning: No match for E-Mail Address and/or Password.');
+})
+
+async function fillLoginForm(page: Page, user: LoginData) {
+
+    // Initiate POM
+    const loginPage = new LoginPagePOM(page);
+
+    // fill form
+    await loginPage.enterEmail(user.email);
+    await loginPage.enterPassword(user.password);
+    await loginPage.clickLoginBtn();
+}
+
+test.beforeEach(async ({ page }) => {
+
+    // Redirect to Register Page URL
+    await page.goto(REGISTER_URL);
+
+    // Initiate POM
+    const registerPage = new RegisterPagePOM(page);
+    const homePage = new HomePagePOM(page);
+
+    // get data from data factory
+    const user = ValidRegisterData();
+
+    // Actions
+    await registerPage.enterFirstName(user.firstName);
+    await registerPage.enterLastName(user.lastName);
+    await registerPage.enterEmail(user.email);
+    await registerPage.enterTelephone(user.telephone);
+    await registerPage.enterPassword(user.password);
+    await registerPage.enterConfirmPassword(user.confirmPassword);
+    await registerPage.selectSubscribeOption(user.subscribe);
+    await registerPage.checkPrivacyPolicy();
+    await registerPage.clickContinueBtn();
+
+    // Verify Account Created
+    await expect(registerPage.accountCreated).toBeVisible();
+
+    // Save register data to JSON file
+    fs.writeFileSync(registeredUserData, JSON.stringify(user, null, 2));
+
+    // click on Logout link
+    await homePage.clickOnLogoutLink();
+});

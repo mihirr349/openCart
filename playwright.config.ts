@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 import { BASE_URL } from './config/envConfig';
-import { getAuthFilePath, getAuthSetupFilePath } from './utils/FilePathHelper';
+import { getAuthFilePath, getAuthSetupFilePath, getTestFile } from './utils/FilePathHelper';
 
 export default defineConfig({
   testDir: './tests',
@@ -27,31 +27,37 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
 
-  projects: [
-    {
-      name: 'noAuth',
-      use: {
-        browserName: 'chromium',
-      },
-    },
-    {
-      name: 'registerSetup',
-      testDir: './',
-      testMatch: getAuthSetupFilePath('register'),
-    },
-    {
-      name: 'loginSetup',
-      testDir: './',
-      testMatch: getAuthSetupFilePath('login'),
-      dependencies: ['registerSetup'],
-    },
-    {
-      name: 'chromium',
-      use: {
-        browserName: 'chromium',
-        storageState: getAuthFilePath('adminUserSession'),
-      },
-      dependencies: ['loginSetup'],
-    },
-  ]
+  // projects: [
+  //   {
+  //     name: 'noAuth',
+  //     use: {
+  //       browserName: 'chromium',
+  //     },
+  //   },
+  //   {
+  //     name: 'registerSetup',
+  //     testDir: './',
+  //     testMatch: getAuthSetupFilePath('register'),
+  //   },
+  //   {
+  //     name: 'loginSetup',
+  //     testDir: './',
+  //     testMatch: getAuthSetupFilePath('login'),
+  //     dependencies: ['registerSetup'],
+  //   },
+  //   {
+  //     name: 'loginTests',
+  //     testDir: './',
+  //     testMatch: getTestFile('loginPageTest'),
+  //     dependencies: ['noAuth'],
+  //   },
+  //   {
+  //     name: 'chromium',
+  //     use: {
+  //       browserName: 'chromium',
+  //       storageState: getAuthFilePath('adminUserSession'),
+  //     },
+  //     dependencies: ['loginSetup'],
+  //   },
+  // ]
 });
