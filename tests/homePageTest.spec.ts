@@ -5,11 +5,12 @@ import { LoginPagePOM } from "../POM/LoginPagePOM";
 import { SearchPagePOM } from "../POM/SearchPagePOM";
 import { addMultipleProducts, addOneProduct, searchProducts } from "../Data Factory/ProductData.factory";
 import { ProductDetails } from "../Data Object/ProductDetails.type";
+import { BASE_URL } from "../config/envConfig";
 
 test('Verify to select Euro currency', async ({ page }) => {
 
     // Navigate to URL
-    await page.goto('https://naveenautomationlabs.com/opencart/');
+    await page.goto(BASE_URL);
 
     // Initiate POM
     const homePage = new HomePagePOM(page);
@@ -22,7 +23,7 @@ test('Verify to select Euro currency', async ({ page }) => {
 test('Verify to select Pound currency', async ({ page }) => {
 
     // Navigate to URL
-    await page.goto('https://naveenautomationlabs.com/opencart/');
+    await page.goto(BASE_URL);
 
     // Initiate POM
     const homePage = new HomePagePOM(page);
@@ -35,7 +36,7 @@ test('Verify to select Pound currency', async ({ page }) => {
 test('Verify to select USD currency', async ({ page }) => {
 
     // Navigate to URL
-    await page.goto('https://naveenautomationlabs.com/opencart/');
+    await page.goto(BASE_URL);
 
     // Initiate POM
     const homePage = new HomePagePOM(page);
@@ -48,7 +49,7 @@ test('Verify to select USD currency', async ({ page }) => {
 test('Verify to click on Register link', async ({ page }) => {
 
     // Navigate to URL
-    await page.goto('https://naveenautomationlabs.com/opencart/');
+    await page.goto(BASE_URL);
 
     // Initiate POM
     const homePage = new HomePagePOM(page);
@@ -62,7 +63,7 @@ test('Verify to click on Register link', async ({ page }) => {
 test(`Verify to click on Login link`, async ({ page }) => {
 
     // Navigate to URL
-    await page.goto('https://naveenautomationlabs.com/opencart/');
+    await page.goto(BASE_URL);
 
     // Initiate POM
     const homePage = new HomePagePOM(page);
@@ -76,7 +77,7 @@ test(`Verify to click on Login link`, async ({ page }) => {
 test(`Verify to search product with bank value`, async ({ page }) => {
 
     // Navigate to URL
-    await page.goto('https://naveenautomationlabs.com/opencart/');
+    await page.goto(BASE_URL);
 
     // Initiate POM
     const homePage = new HomePagePOM(page);
@@ -91,7 +92,7 @@ test(`Verify to search product with bank value`, async ({ page }) => {
 test(`Verify To Search Product`, async ({ page }) => {
 
     // Navigate to URL
-    await page.goto('https://naveenautomationlabs.com/opencart/');
+    await page.goto(BASE_URL);
 
     // Initiate POM
     const homePage = new HomePagePOM(page);
@@ -118,7 +119,7 @@ test(`Verify To Search Product`, async ({ page }) => {
 test(`Verify that user is able to add to cart product`, async ({ page }) => {
 
     // Navigate to URL
-    await page.goto('https://naveenautomationlabs.com/opencart/');
+    await page.goto(BASE_URL);
 
     // Initiate POM
     const homePage = new HomePagePOM(page);
@@ -141,7 +142,7 @@ test(`Verify that user is able to add to cart product`, async ({ page }) => {
 test(`Verify that user is able to add multiple products to cart`, async ({ page }) => {
 
     // Navigate to URL
-    await page.goto('https://naveenautomationlabs.com/opencart/');
+    await page.goto(BASE_URL);
 
     // Initiate POM
     const homePage = new HomePagePOM(page);
@@ -166,7 +167,7 @@ test(`Verify that user is able to add multiple products to cart`, async ({ page 
 test(`Verify Add to Cart based on product quantity`, async ({ page }) => {
 
     // Navigate to URL
-    await page.goto('');
+    await page.goto(BASE_URL);
 
     // Initiate POM
     const homePage = new HomePagePOM(page);

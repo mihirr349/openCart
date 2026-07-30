@@ -1,6 +1,7 @@
 import { Locator, Page } from "@playwright/test";
 
 export class HomePagePOM {
+    /* ===================== Locators ===================== */
     readonly searchInput: Locator;
     readonly searchBtn: Locator;
     readonly currencyLogo: Locator;
@@ -22,7 +23,7 @@ export class HomePagePOM {
     readonly viewCartBtn: Locator;
     readonly checkoutBtn: Locator;
 
-    // Locators
+    /* ===================== Constructor ===================== */
     constructor(private page: Page) {
         this.searchInput = page.getByRole('textbox', { name: 'Search' });
         this.searchBtn = page.locator(`//div[@id = 'search']//button`);

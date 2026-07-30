@@ -1,6 +1,7 @@
 import { Locator, Page } from "@playwright/test";
 
 export class RegisterPagePOM {
+    /* ===================== Locators ===================== */
     readonly registerAccountTitle: Locator;
     readonly firstNameInput: Locator;
     readonly lastNameInput: Locator;
@@ -22,7 +23,7 @@ export class RegisterPagePOM {
     readonly passwordError: Locator;
     readonly confirmPasswordError: Locator;
 
-    // Locators
+    /* ===================== Constructor ===================== */
     constructor(private page: Page) {
         this.registerAccountTitle = page.getByText('Register Account');
         this.firstNameInput = page.getByRole('textbox', { name: 'First Name' });
@@ -46,10 +47,10 @@ export class RegisterPagePOM {
         this.confirmPasswordError = page.locator(`//input[@name = 'confirm']/following-sibling::div`);
     }
 
-    // Dynamic Locators
+    /* ===================== Dynamic Locators ===================== */
     readonly subscribeBtn = (option: string) => this.page.getByRole('radio', { name: option });
 
-    // Action Methods
+    /* ===================== Action Methods ===================== */
     enterFirstName = (firstName: string) => this.firstNameInput.fill(firstName);
     enterLastName = (lastName: string) => this.lastNameInput.fill(lastName);
     enterEmail = (email: string) => this.emailInput.fill(email);

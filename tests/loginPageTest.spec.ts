@@ -1,13 +1,15 @@
 import test, { expect, Page } from "@playwright/test";
-import { LOGIN_URL, REGISTER_URL } from "../config/envConfig";
+import { FORGOT_PASSWORD_URL, LOGIN_URL, REGISTER_URL } from "../config/envConfig";
 import { LoginPagePOM } from "../POM/LoginPagePOM";
 import { LoginData } from "../Data Object/LoginData.type";
-import { InvalidPassword, UnregisteredUser } from "../Data Factory/LoginData.factory";
+import { InvalidPassword, UnregisteredUser, ValidUser } from "../Data Factory/LoginData.factory";
 import { RegisterPagePOM } from "../POM/RegisterPagePOM";
 import { ValidRegisterData } from "../Data Factory/RegisterData.factory";
 import { registeredUserData } from "../config/config";
 import fs from 'fs';
+import { MyAccountPagePOM } from "../POM/MyAccountPagePOM";
 import { HomePagePOM } from "../POM/HomePagePOM";
+import { ForgotPasswordPagePOM } from "../POM/ForgotPasswordPagePOM";
 
 test(`Login with blank user`, async ({ page }) => {
 
@@ -24,6 +26,9 @@ test(`Login with blank user`, async ({ page }) => {
 });
 
 test(`Verify to login With Not Registered User`, async ({ page }) => {
+
+    // Register and logout user before test
+    await registerAndLogoutUser(page);
 
     // Redirect to Account URL
     await page.goto(LOGIN_URL);
@@ -42,7 +47,10 @@ test(`Verify to login With Not Registered User`, async ({ page }) => {
     await expect(loginPage.errorMsg).toHaveText('Warning: No match for E-Mail Address and/or Password.');
 });
 
-test.only('Verify to login with Invalid Password', async ({ page }) => {
+test('Verify to login with Invalid Password', async ({ page }) => {
+
+    // Register and logout user before test
+    await registerAndLogoutUser(page);
 
     // Redirect to Account URL
     await page.goto(LOGIN_URL);
@@ -59,6 +67,59 @@ test.only('Verify to login with Invalid Password', async ({ page }) => {
     // Verify error message
     await expect(loginPage.errorMsg).toBeVisible();
     await expect(loginPage.errorMsg).toHaveText('Warning: No match for E-Mail Address and/or Password.');
+});
+
+test('Verify to login with Valid user', async ({ page }) => {
+
+    // Register and logout user before test
+    await registerAndLogoutUser(page);
+
+    // Redirect to Account URL
+    await page.goto(LOGIN_URL);
+
+    // Initiate POM
+    const myAccountPage = new MyAccountPagePOM(page);
+
+    // get user data from data factory
+    const user = ValidUser();
+
+    // fill login form
+    await fillLoginForm(page, user);
+
+    // Verify error message
+    await expect(myAccountPage.myAccountTitle).toBeVisible();
+    await expect(myAccountPage.myAccountTitle).toHaveText('My Account');
+});
+
+test('Verify to click on continue btn', async ({ page }) => {
+
+    // Redirect to Account URL
+    await page.goto(LOGIN_URL);
+
+    // Initiate POM
+    const loginPage = new LoginPagePOM(page);
+    const registerPage = new RegisterPagePOM(page);
+
+    // Click on Continue button and verify the register account title on Register page
+    await loginPage.clickOnContinueBtn();
+    await expect(registerPage.registerAccountTitle).toBeVisible();
+    await expect(registerPage.registerAccountTitle).toHaveText('Register Account');
+});
+
+test.only('Verify to click on Forgot password link', async ({ page }) => {
+
+    // Redirect to Account URL
+    await page.goto(LOGIN_URL);
+
+    // Initiate POM
+    const loginPage = new LoginPagePOM(page);
+    const forgotPasswordPage = new ForgotPasswordPagePOM(page);
+
+    // Click on Forgot password link and verify the forgot password title on Forgot password page
+    await loginPage.clickOnForgotPasswordLink();
+    await expect(page).toHaveURL(FORGOT_PASSWORD_URL);
+    await expect(forgotPasswordPage.forgotPasswordTitle).toBeVisible();
+    await expect(forgotPasswordPage.forgotPasswordTitle).toHaveText('Forgot Your Password?');
 })
 
 async function fillLoginForm(page: Page, user: LoginData) {
@@ -72,7 +133,7 @@ async function fillLoginForm(page: Page, user: LoginData) {
     await loginPage.clickLoginBtn();
 }
 
-test.beforeEach(async ({ page }) => {
+async function registerAndLogoutUser(page: Page) {
 
     // Redirect to Register Page URL
     await page.goto(REGISTER_URL);
@@ -103,4 +164,4 @@ test.beforeEach(async ({ page }) => {
 
     // click on Logout link
     await homePage.clickOnLogoutLink();
-});
+};

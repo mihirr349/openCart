@@ -24,3 +24,20 @@ export const InvalidPassword = (): LoginData => {
         password: RandomDataGenerator.generateRandomPassword(),
     }
 }
+
+export const ValidUser = (): LoginData => {
+
+    // Read user credentials from JSON file
+    const testDataFile = registeredUserData;
+
+    if (!fs.existsSync(testDataFile)) {
+        throw new Error(`Registration data file not found at ${testDataFile}. Please run register setup first.`);
+    }
+
+    const user = JSON.parse(fs.readFileSync(testDataFile, 'utf-8'));
+
+    return {
+        email: user.email,
+        password: user.password,
+    }
+}
